@@ -4,15 +4,15 @@ A check over what the install left behind. It reads the files and asks whether t
 
 ## To the AI reading this
 
-**With a shell and Python 3.** You do not need a copy of this repository. Fetch the one script into a scratch folder, away from the person's files, and run it against their folder (the one with `context/` in it):
+**With a shell and Python 3.** You do not need a copy of this repository. Fetch the one script into a new, empty scratch folder **outside** the person's project: your system's temporary directory, never inside the folder you are checking or any folder of theirs. Run it from there against their folder (the one with `context/` in it), given as a full path:
 
 ```
-mkdir scratch-check
-curl -sSL -o scratch-check/check_agent.py https://raw.githubusercontent.com/iniphi/meta-agents/main/tools/check_agent.py
-python scratch-check/check_agent.py <their folder>
+cd "$(mktemp -d)"
+curl -sSL -o check_agent.py https://raw.githubusercontent.com/iniphi/meta-agents/main/tools/check_agent.py
+python check_agent.py <full path of their folder>
 ```
 
-(Without `curl`: `python -c "import urllib.request as u; u.urlretrieve('https://raw.githubusercontent.com/iniphi/meta-agents/main/tools/check_agent.py','scratch-check/check_agent.py')"`.) Read the script before you run it and tell the person what it does: it only reads files and prints. It uses only the standard library. Delete the scratch folder after.
+(Without `mktemp`, for example on Windows: make a new folder under your temporary directory, `%TEMP%` or `$env:TEMP`, and `cd` into it. Without `curl`: `python -c "import urllib.request as u; u.urlretrieve('https://raw.githubusercontent.com/iniphi/meta-agents/main/tools/check_agent.py','check_agent.py')"`.) Read the script before you run it and tell the person what it does: it only reads files and prints. It uses only the standard library. Delete the scratch folder after.
 
 By default it looks for `context/charter.md`, `.claude/skills/start/SKILL.md`, `context/state.md` and `context/direction.md`. If the pages are elsewhere, pass `--charter`, `--start`, `--state`, `--direction`. If the store is not a folder (a chat, a document), copy the pages into a scratch folder under those names first.
 
@@ -52,6 +52,8 @@ It prints one `PASS`, `FAIL` or `SKIP` line per check and exits 1 on any `FAIL`.
 - Whether a ratification is genuine: a line with the word and a real date is enough for the script; whether the owner said yes is between you and them.
 - Whether the agent chose the right tool for a job. That is judgement and is not scripted.
 - Whether the start routine's list items are really its steps.
+- Whether the state page copies the end state or the done test under another heading: the script looks only for those two headings, or a state page identical to the direction page, so the same words under "Notes" pass.
+- Whether a charter has its `description` and `updated` header: a charter with no header passes.
 
 ## When a check fails
 

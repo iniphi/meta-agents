@@ -92,3 +92,4 @@ Set 2031-02-03; review by 2031-05-01. What follows describes how things stand fo
 ## Record of changes
 
 - 2031-02-03: first charter, ratified by Mara.
+- 2031-02-03: toolset declared; Mara said yes to the added Toolset section.
