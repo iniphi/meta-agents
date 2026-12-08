@@ -16,7 +16,7 @@ Also say this to the person: tools may carry their own close-time check. If a to
 
 1. Tell the owner what happened, in plain words, and quote the line.
 2. Offer two ways out: the session's work was a mistake and is put right, or the charter should change. Only the owner picks.
-3. If the owner changes the charter, make the edit with them in the room, add the dated entry to "Record of changes" with their words, and re-run stage 7's check.
+3. If the owner changes the charter, make the edit with them in the room, add the dated entry to "Record of changes" with their words, and re-run the conformance check (`tools/check_agent.py`; stage 7 says how to fetch and run it, and how to check by hand where there is no shell).
 4. If the owner does nothing, the log keeps the entry and the next session sees it. No session fixes it alone.
 
 ## Check

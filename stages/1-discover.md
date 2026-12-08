@@ -20,7 +20,7 @@ Ask **one question at a time** and wait for each answer. Do not offer a charter 
 
 5. **A name.** One word they will be happy to type, for the agent.
 
-6. **Record it.** Write one file in `decisions/` (context-system's format): `<YYYY-MM-DD>-meta-agent-discovery.md`, with the concern in one line, the nearest existing thing, the sharp test, the three sorted examples, and "proceed". Rebuild the index if context-system gave you a script for it.
+6. **Record it.** Write one file in `decisions/` (context-system's format): `<YYYY-MM-DD>-meta-agent-discovery.md`, with the concern in one line, the nearest existing thing, the sharp test, the three sorted examples, the agent's name, and "proceed". Later stages take the name from this file, so it must be there. Rebuild the index if context-system gave you a script for it.
 
 ## Check
 
